@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадьба 2026 — Сравнение вариантов</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6e2f;
+    --cream: #faf7f2;
+    --dark: #1a1410;
+    --text: #3d2e1e;
+    --muted: #8a7a6a;
+    --accent: #7a3d2e;
+    --green: #2e5436;
+    --blue: #1e3a5f;
+    --card-bg: rgba(255,255,255,0.85);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    background: 
+      linear-gradient(160deg, rgba(26,15,10,0.88) 0%, rgba(26,45,26,0.85) 100%),
+      url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1800&q=85') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  /* Hero gradient fallback if image doesn't load */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #1a0f0a 0%, #1a2d1a 100%);
+    z-index: -1;
+  }
+
+  .hero-particles { position: absolute; inset: 0; overflow: hidden; }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-ornament {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    color: #fff;
+    text-align: center;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+    letter-spacing: -1px;
+  }
+
+  .hero-title em { font-style: italic; color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    margin-top: 16px;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 40px auto;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 700px;
+    width: 100%;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 300;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 2s ease infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  /* === NAV === */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .nav.scrolled {
+    background: rgba(26, 15, 10, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 14px 40px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* Mobile burger */
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    background: none;
+    border: none;
+  }
+  .nav-burger span {
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    transition: 0.3s;
+  }
+
+  /* === SECTIONS === */
+  section {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .section-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* === PHOTO GALLERY === */
+  .gallery-strip {
+    background: #111;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item .gallery-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s;
+  }
+
+  .gallery-item:hover .gallery-bg { transform: scale(1.08); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay span {
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+
+  /* Gallery gradient fallbacks */
+  .bg-egypt { background: linear-gradient(135deg, #d4a574 0%, #c2884d 40%, #8b6914 100%); }
+  .bg-armenia { background: linear-gradient(135deg, #8b7355 0%, #a0845c 40%, #6b553a 100%); }
+  .bg-georgia { background: linear-gradient(135deg, #c4956a 0%, #d4a574 40%, #8b6914 100%); }
+  .bg-turkey { background: linear-gradient(135deg, #87CEEB 0%, #f0c060 40%, #d4a574 100%); }
+  .bg-vietnam { background: linear-gradient(135deg, #2cb5a0 0%, #1a9988 40%, #0d7d6c 100%); }
+  .bg-srilanka { background: linear-gradient(135deg, #3a8f5c 0%, #2d7a4a 40%, #1a5e32 100%); }
+
+  /* Actual images loaded on top of gradients */
+  .gallery-item[data-loaded="true"] .gallery-bg { background-size: cover; }
+
+  /* === COMPARISON HERO === */
+  .comparison-hero {
+    background: linear-gradient(135deg, #1a0f0a 0%, #2d1a0e 100%);
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .comparison-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(46,84,54,0.15) 0%, transparent 60%);
+  }
+
+  .comparison-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .vs-side {
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .vs-side.winner {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .vs-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .vs-badge.bad { background: rgba(122,61,46,0.3); color: #e8a090; border: 1px solid rgba(122,61,46,0.4); }
+  .vs-badge.good { background: rgba(201,168,76,0.2); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+
+  .vs-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    margin: 12px 0;
+  }
+
+  .vs-price.expensive { color: #e8a090; }
+  .vs-price.cheap { color: var(--gold); }
+
+  .vs-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .vs-list { list-style: none; margin-top: 28px; }
+
+  .vs-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .vs-list li:last-child { border-bottom: none; }
+  .vs-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+  .vs-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 40px;
+  }
+
+  .vs-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.15);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  /* === DESTINATIONS === */
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .dest-card {
+    background: var(--card-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+  }
+
+  .dest-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .dest-visual {
+    height: 160px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .dest-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.3) 100%);
+  }
+
+  /* Destination card backgrounds with gradient fallbacks */
+  .dest-egypt .dest-visual { background: linear-gradient(135deg, #d4a574, #c2884d), url('images/egypt.jpg') center/cover; }
+  .dest-armenia .dest-visual { background: linear-gradient(135deg, #8b7355, #6b553a), url('images/armenia.jpg') center/cover; }
+  .dest-turkey .dest-visual { background: linear-gradient(135deg, #87CEEB, #f0c060), url('images/turkey.jpg') center/cover; }
+  .dest-georgia .dest-visual { background: linear-gradient(135deg, #c4956a, #8b6914), url('images/georgia.jpg') center/cover; }
+  .dest-vietnam .dest-visual { background: linear-gradient(135deg, #2cb5a0, #0d7d6c), url('images/vietnam.jpg') center/cover; }
+  .dest-srilanka .dest-visual { background: linear-gradient(135deg, #3a8f5c, #1a5e32), url('images/srilanka.jpg') center/cover; }
+
+  .dest-flag {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+
+  .dest-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .dest-tag.cheapest { background: rgba(46,84,54,0.9); color: #90EE90; }
+  .dest-tag.stylish { background: rgba(201,168,76,0.9); color: #1a1410; }
+  .dest-tag.exotic { background: rgba(0,105,148,0.9); color: #fff; }
+
+  .dest-body { padding: 24px; }
+
+  .dest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .dest-subtitle {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .dest-prices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .dest-price-item {
+    text-align: center;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 10px 4px;
+    border-radius: 3px;
+  }
+
+  .dest-price-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-dark);
+    font-weight: 400;
+    display: block;
+  }
+
+  .dest-price-lbl {
+    font-size: 0.58rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .dest-saving {
+    background: linear-gradient(90deg, rgba(46,84,54,0.08), rgba(46,84,54,0.04));
+    border-left: 2px solid var(--green);
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* === CHART SECTION === */
+  .charts-section {
+    background: #f5f0ea;
+    padding: 100px 20px;
+  }
+
+  .chart-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    background: rgba(0,0,0,0.06);
+    padding: 4px;
+    border-radius: 4px;
+    width: fit-content;
+  }
+
+  .chart-tab {
+    padding: 10px 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .chart-tab.active {
+    background: #fff;
+    color: var(--dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .chart-wrapper {
+    background: #fff;
+    border-radius: 4px;
+    padding: 40px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  /* === CALCULATOR === */
+  .calculator-section {
+    background: linear-gradient(160deg, #1a0f0a 0%, #1a2d1a 100%);
+    padding: 100px 20px;
+    position: relative;
+  }
+
+  .calculator-inner { max-width: 1200px; margin: 0 auto; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .calc-panel {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 40px;
+  }
+
+  .calc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 28px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .calc-field { margin-bottom: 24px; }
+
+  .calc-label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+
+  .calc-select {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .calc-select:focus { border-color: var(--gold); }
+  .calc-select option { background: #2d1a0e; }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.15);
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(201,168,76,0.5);
+    border: 2px solid #fff;
+  }
+
+  .range-val {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  .result-panel {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .result-title {
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .result-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: #fff;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-vs {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+  }
+
+  .result-saving {
+    background: rgba(46,84,54,0.3);
+    border: 1px solid rgba(46,84,54,0.5);
+    border-radius: 3px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+
+  .result-saving-label {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #90EE90;
+    margin-bottom: 4px;
+  }
+
+  .result-saving-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    color: #90EE90;
+    font-weight: 300;
+  }
+
+  .result-breakdown { list-style: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
+
+  .result-breakdown li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .result-breakdown li:last-child { border-bottom: none; }
+  .result-breakdown li strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  /* === RADAR === */
+  .radar-section { background: #faf7f2; }
+
+  .radar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .radar-facts { list-style: none; }
+
+  .radar-fact {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .radar-fact:last-child { border-bottom: none; }
+
+  .radar-fact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--gold-dark);
+    font-weight: 300;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .radar-fact-text strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--dark);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .radar-fact-text p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* === VIDEO SECTION === */
+  .video-section {
+    background: linear-gradient(160deg, #0d0d0d 0%, #1a1a2e 100%);
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(46,84,54,0.07) 0%, transparent 50%);
+  }
+
+  .video-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .video-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    background: rgba(255,255,255,0.05);
+    padding: 4px;
+    border-radius: 4px;
+    width: fit-content;
+    flex-wrap: wrap;
+  }
+
+  .video-tab {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.6);
+  }
+
+  .video-tab.active {
+    background: rgba(201,168,76,0.9);
+    color: #1a1410;
+  }
+
+  .video-player-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    background: #000;
+  }
+
+  .video-container video,
+  .video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* Video placeholder when no file */
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #1a1a2e, #0d0d0d);
+  }
+
+  .video-placeholder .play-icon {
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  .video-info-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 28px;
+  }
+
+  .video-thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .video-thumb {
+    cursor: pointer;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16/9;
+    border: 2px solid transparent;
+    transition: border 0.2s;
+  }
+
+  .video-thumb:hover, .video-thumb.active { border-color: rgba(201,168,76,0.6); }
+
+  .video-thumb-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .video-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  /* === VOTE === */
+  .vote-section {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .vote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .vote-btn {
+    background: #fff;
+    border: 2px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 24px 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vote-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .vote-btn:hover::before, .vote-btn.voted::before { opacity: 1; }
+
+  .vote-btn-flag {
+    font-size: 2.5rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 8px;
+  }
+
+  .vote-btn-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark);
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-bottom: 4px;
+    transition: color 0.3s;
+  }
+
+  .vote-btn:hover .vote-btn-name, .vote-btn.voted .vote-btn-name { color: #fff; }
+
+  .vote-btn-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold-dark);
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .vote-btn:hover .vote-btn-count, .vote-btn.voted .vote-btn-count { color: rgba(255,255,255,0.8); }
+
+  .vote-note {
+    margin-top: 24px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--dark);
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .vs-grid { grid-template-columns: 1fr; }
+    .vs-center { display: none; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .radar-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(26,15,10,0.95); padding: 20px 40px; gap: 16px; }
+    .nav-burger { display: flex; }
+    .hero-stats { grid-template-columns: 1fr; gap: 20px; }
+    .gallery-strip { grid-template-columns: repeat(3, 1fr); height: 200px; }
+    .video-player-grid { grid-template-columns: 1fr; }
+    .video-thumbs { grid-template-columns: repeat(3, 1fr); }
+    .destinations-grid { grid-template-columns: 1fr; }
+  }
+
+  /* === SCROLL ANIMATIONS === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">Свадьба 2026</div>
+  <button class="nav-burger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#destinations">Направления</a></li>
+    <li><a href="#charts">Сравнение</a></li>
+    <li><a href="#calculator">Калькулятор</a></li>
+    <li><a href="#videos">Видео</a></li>
+    <li><a href="#vote">Голосование</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:none; padding:0; margin:0;">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-ornament">✦ Аналитическое исследование ✦</div>
+  <h1 class="hero-title">За рубежом<br><em>или</em> Ростов?</h1>
+  <p class="hero-subtitle">Где встретить главный день вашей жизни</p>
+  <div class="hero-divider"></div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-number">7</span>
+      <span class="stat-label">направлений</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">640K</span>
+      <span class="stat-label">максимальная экономия ₽</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">2026</span>
+      <span class="stat-label">актуальные данные</span>
+    </div>
+  </div>
+  <div class="scroll-hint">листай вниз</div>
+</section>
+
+<!-- PHOTO GALLERY — с градиентными fallback'ами -->
+<div class="gallery-strip">
+  <div class="gallery-item">
+    <div class="gallery-bg bg-egypt" data-img="images/egypt.jpg"></div>
+    <div class="gallery-overlay"><span>🇪🇬 Египет</span></div>
+  </div>
+  <div class="gallery-item">
+    <div class="gallery-bg bg-armenia" data-img="images/armenia.jpg"></div>
+    <div class="gallery-overlay"><span>🇦🇲 Армения</span></div>
+  </div>
+  <div class="gallery-item">
+    <div class="gallery-bg bg-georgia" data-img="images/georgia.jpg"></div>
+    <div class="gallery-overlay"><span>🇬🇪 Грузия</span></div>
+  </div>
+  <div class="gallery-item">
+    <div class="gallery-bg bg-turkey" data-img="images/turkey.jpg"></div>
+    <div class="gallery-overlay"><span>🇹🇷 Турция</span></div>
+  </div>
+  <div class="gallery-item">
+    <div class="gallery-bg bg-vietnam" data-img="images/vietnam.jpg"></div>
+    <div class="gallery-overlay"><span>🇻🇳 Вьетнам</span></div>
+  </div>
+  <div class="gallery-item">
+    <div class="gallery-bg bg-srilanka" data-img="images/srilanka.jpg"></div>
+    <div class="gallery-overlay"><span>🇱🇰 Шри-Ланка</span></div>
+  </div>
+</div>
+
+<!-- COMPARISON HERO -->
+<div class="comparison-hero" id="comparison">
+  <div class="comparison-hero-inner">
+    <div class="section-label" style="color:var(--gold-light)">Ключевое сравнение</div>
+    <h2 class="section-title" style="color:#fff; margin-bottom:0;">Одни и те же деньги —<br><em>разная жизнь</em></h2>
+    <div class="vs-grid">
+      <div class="vs-side reveal">
+        <span class="vs-badge bad">Ростов — банкет</span>
+        <div class="vs-price expensive">800 000 ₽</div>
+        <div class="vs-label">минимальный бюджет</div>
+        <ul class="vs-list">
+          <li><span class="vs-icon">⏱</span> 6–8 часов праздника</li>
+          <li><span class="vs-icon">👥</span> 50 гостей — «размытое» внимание</li>
+          <li><span class="vs-icon">🏛</span> Стандартный банкетный зал</li>
+          <li><span class="vs-icon">😓</span> Стресс с логистикой гостей</li>
+          <li><span class="vs-icon">📸</span> Городские декорации Ростова</li>
+          <li><span class="vs-icon">🍽</span> 5 000 ₽ на одного гостя (еда + алкоголь)</li>
+          <li><span class="vs-icon">⚠️</span> Риски «классической» свадьбы</li>
+        </ul>
+      </div>
+      <div class="vs-center reveal">
+        <div class="vs-text">vs</div>
+      </div>
+      <div class="vs-side winner reveal">
+        <span class="vs-badge good">Египет / Турция — за рубежом</span>
+        <div class="vs-price cheap">160 000 ₽</div>
+        <div class="vs-label">от (только пара)</div>
+        <ul class="vs-list">
+          <li><span class="vs-icon">🌅</span> 3–5 дней совместного отдыха</li>
+          <li><span class="vs-icon">💑</span> 8 самых близких — максимум внимания</li>
+          <li><span class="vs-icon">🏖</span> Церемония на пляже / закате / горах</li>
+          <li><span class="vs-icon">✈️</span> Родители получают полноценный отпуск</li>
+          <li><span class="vs-icon">📸</span> Уникальные фото — море, горы, пейзажи</li>
+          <li><span class="vs-icon">🏨</span> 5★ отель All-Inclusive для всех</li>
+          <li><span class="vs-icon">☮️</span> Нет конфликтов и случайных инцидентов</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations" style="max-width:none; padding:80px 40px; background:#fff;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Куда ехать</div>
+    <h2 class="section-title">Все <em>направления</em></h2>
+    <p class="section-desc">Цены включают: перелёт туда-обратно из Сочи/Минвод, проживание 3 ночи, свадебный пакет и праздничный ужин</p>
+    <div class="destinations-grid">
+
+      <div class="dest-card dest-egypt reveal" onclick="window.location='egypt.html'" title="Подробнее →">
+        <div class="dest-visual">
+          <span class="dest-flag">🇪🇬</span>
+          <span class="dest-tag cheapest">Самый бюджетный</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-name">Египет</div>
+          <div class="dest-subtitle">Хургада · Шарм-эль-Шейх</div>
+          <div class="dest-prices">
+            <div class="dest-price-item"><span class="dest-price-val">160К</span><span class="dest-price-lbl">2 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">240К</span><span class="dest-price-lbl">4 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">360К</span><span class="dest-price-lbl">8 чел.</span></div>
+          </div>
+          <div class="dest-saving">💚 Экономия до 640 000 ₽ vs Ростов-банкет</div>
+        </div>
+      </div>
+
+      <div class="dest-card dest-armenia reveal" onclick="window.location='armenia.html'" title="Подробнее →">
+        <div class="dest-visual">
+          <span class="dest-flag">🇦🇲</span>
+          <span class="dest-tag cheapest">Ближнее зарубежье</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-name">Армения</div>
+          <div class="dest-subtitle">Ереван · Горы</div>
+          <div class="dest-prices">
+            <div class="dest-price-item"><span class="dest-price-val">180К</span><span class="dest-price-lbl">2 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">260К</span><span class="dest-price-lbl">4 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">380К</span><span class="dest-price-lbl">8 чел.</span></div>
+          </div>
+          <div class="dest-saving">💚 Экономия до 620 000 ₽ · Перелёт от 4 140 ₽</div>
+        </div>
+      </div>
+
+      <div class="dest-card dest-turkey reveal" onclick="window.location='turkey.html'" title="Подробнее →">
+        <div class="dest-visual">
+          <span class="dest-flag">🇹🇷</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-name">Турция</div>
+          <div class="dest-subtitle">Анталья · Каппадокия</div>
+          <div class="dest-prices">
+            <div class="dest-price-item"><span class="dest-price-val">190К</span><span class="dest-price-lbl">2 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">280К</span><span class="dest-price-lbl">4 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">410К</span><span class="dest-price-lbl">8 чел.</span></div>
+          </div>
+          <div class="dest-saving">💚 Церемония от 550$ · 5★ All-Inclusive</div>
+        </div>
+      </div>
+
+      <div class="dest-card dest-georgia reveal" onclick="window.location='georgia.html'" title="Подробнее →">
+        <div class="dest-visual">
+          <span class="dest-flag">🇬🇪</span>
+          <span class="dest-tag stylish">Самый стильный</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-name">Грузия</div>
+          <div class="dest-subtitle">Тбилиси · Кахетия</div>
+          <div class="dest-prices">
+            <div class="dest-price-item"><span class="dest-price-val">230К</span><span class="dest-price-lbl">2 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">320К</span><span class="dest-price-lbl">4 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">450К</span><span class="dest-price-lbl">8 чел.</span></div>
+          </div>
+          <div class="dest-saving">✨ Виноградники, горы, уникальные фото</div>
+        </div>
+      </div>
+
+      <div class="dest-card dest-vietnam reveal" onclick="window.location='vietnam.html'" title="Подробнее →">
+        <div class="dest-visual">
+          <span class="dest-flag">🇻🇳</span>
+          <span class="dest-tag exotic">Самый экзотичный</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-name">Вьетнам</div>
+          <div class="dest-subtitle">Нячанг · Фукуок</div>
+          <div class="dest-prices">
+            <div class="dest-price-item"><span class="dest-price-val">320К</span><span class="dest-price-lbl">2 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">480К</span><span class="dest-price-lbl">4 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">710К</span><span class="dest-price-lbl">8 чел.</span></div>
+          </div>
+          <div class="dest-saving">🌺 Церемония от 111$ · Пакет на пляже от 900$</div>
+        </div>
+      </div>
+
+      <div class="dest-card dest-srilanka reveal" onclick="window.location='srilanka.html'" title="Подробнее →">
+        <div class="dest-visual">
+          <span class="dest-flag">🇱🇰</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-name">Шри-Ланка</div>
+          <div class="dest-subtitle">Тропический остров</div>
+          <div class="dest-prices">
+            <div class="dest-price-item"><span class="dest-price-val">280К</span><span class="dest-price-lbl">2 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">420К</span><span class="dest-price-lbl">4 чел.</span></div>
+            <div class="dest-price-item"><span class="dest-price-val">640К</span><span class="dest-price-lbl">8 чел.</span></div>
+          </div>
+          <div class="dest-saving">🌸 «Цветок лотоса» — пакет от 799$</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<div class="charts-section" id="charts">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Визуализация</div>
+    <h2 class="section-title">Сравнение <em>бюджетов</em></h2>
+    <div class="chart-tabs">
+      <button class="chart-tab active" onclick="showChart('2p', this)">2 человека</button>
+      <button class="chart-tab" onclick="showChart('4p', this)">4 человека</button>
+      <button class="chart-tab" onclick="showChart('8p', this)">8 человек</button>
+      <button class="chart-tab" onclick="showChart('saving', this)">Экономия</button>
+    </div>
+    <div class="chart-wrapper">
+      <canvas id="mainChart" height="80"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR -->
+<div class="calculator-section" id="calculator">
+  <div class="calculator-inner">
+    <div class="section-label" style="color:var(--gold-light)">Посчитай сам</div>
+    <h2 class="section-title" style="color:#fff;">Интерактивный<br><em>калькулятор</em></h2>
+    <div class="calc-grid">
+      <div class="calc-panel">
+        <div class="calc-title">Выбери параметры</div>
+        <div class="calc-field">
+          <label class="calc-label">Направление</label>
+          <select class="calc-select" id="calcDest" onchange="updateCalc()">
+            <option value="egypt">🇪🇬 Египет</option>
+            <option value="armenia">🇦🇲 Армения</option>
+            <option value="turkey">🇹🇷 Турция</option>
+            <option value="georgia">🇬🇪 Грузия</option>
+            <option value="vietnam">🇻🇳 Вьетнам</option>
+            <option value="srilanka">🇱🇰 Шри-Ланка</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Количество гостей</label>
+          <div>
+            <input type="range" id="calcGuests" min="2" max="8" step="2" value="2" oninput="updateCalc(); document.getElementById('guestVal').textContent = this.value + ' чел.'">
+            <span class="range-val" id="guestVal">2 чел.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-panel">
+        <div class="result-title">Ваш бюджет</div>
+        <div class="result-price" id="resultPrice">160 000 ₽</div>
+        <div class="result-vs" id="resultVs">вместо 800 000 ₽ в Ростове (банкет)</div>
+        <div class="result-saving">
+          <div class="result-saving-label">Экономия</div>
+          <div class="result-saving-amount" id="resultSaving">640 000 ₽</div>
+        </div>
+        <ul class="result-breakdown" id="resultBreakdown">
+          <li><span>Перелёт (пара туда-обратно)</span><strong>9 000–16 200 ₽</strong></li>
+          <li><span>Проживание (3 ночи)</span><strong>≈ 40 000 ₽</strong></li>
+          <li><span>Свадебный пакет</span><strong>≈ 80 000 ₽</strong></li>
+          <li><span>Праздничный ужин</span><strong>≈ 20 000 ₽</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Calculator script must be here, before other scripts -->
+<script>
+var destPrices = {
+  egypt: { '2': 160, '4': 240, '8': 360 },
+  armenia: { '2': 180, '4': 260, '8': 380 },
+  turkey: { '2': 190, '4': 280, '8': 410 },
+  georgia: { '2': 230, '4': 320, '8': 450 },
+  vietnam: { '2': 320, '4': 480, '8': 710 },
+  srilanka: { '2': 280, '4': 420, '8': 640 },
+};
+
+var destDetails = {
+  egypt: { flight: '9 000–16 200 ₽', hotel: '≈ 40 000 ₽', pkg: '≈ 80 000 ₽', dinner: '≈ 20 000 ₽' },
+  armenia: { flight: '8 280–16 000 ₽', hotel: '≈ 35 000 ₽', pkg: '≈ 100 000 ₽', dinner: '≈ 16 000 ₽' },
+  turkey: { flight: '17 404 ₽', hotel: '≈ 45 000 ₽', pkg: '≈ 55 000–120 000 ₽', dinner: '≈ 20 000 ₽' },
+  georgia: { flight: '10 948–15 332 ₽', hotel: '≈ 45 000 ₽', pkg: '≈ 175 000 ₽', dinner: '≈ 25 000 ₽' },
+  vietnam: { flight: '96 000–104 000 ₽', hotel: '≈ 60 000 ₽', pkg: '≈ 85 000 ₽', dinner: '≈ 10 000 ₽' },
+  srilanka: { flight: '54 874 ₽', hotel: '≈ 55 000 ₽', pkg: '≈ 75 000 ₽', dinner: '≈ 18 000 ₽' },
+};
+
+function updateCalc() {
+  var dest = document.getElementById('calcDest').value;
+  var guests = document.getElementById('calcGuests').value;
+  var price = destPrices[dest][guests] * 1000;
+  var saving = 800000 - price;
+  var d = destDetails[dest];
+
+  document.getElementById('resultPrice').textContent = price.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('resultVs').textContent = 'вместо 800 000 ₽ в Ростове (банкет)';
+  document.getElementById('resultSaving').textContent = saving > 0
+    ? saving.toLocaleString('ru-RU') + ' ₽'
+    : 'Сравнимо с банкетом';
+  document.getElementById('resultBreakdown').innerHTML =
+    '<li><span>Перелёт (пара туда-обратно)</span><strong>' + d.flight + '</strong></li>' +
+    '<li><span>Проживание (3 ночи)</span><strong>' + d.hotel + '</strong></li>' +
+    '<li><span>Свадебный пакет</span><strong>' + d.pkg + '</strong></li>' +
+    '<li><span>Праздничный ужин</span><strong>' + d.dinner + '</strong></li>';
+}
+</script>
+
+<!-- WHY SMALL IS BETTER -->
+<section class="radar-section" id="why" style="max-width:none; padding:100px 40px;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Почему камерно = лучше</div>
+    <h2 class="section-title">4 причины выбрать<br><em>маленькую свадьбу</em></h2>
+    <div class="radar-grid">
+      <ul class="radar-facts">
+        <li class="radar-fact reveal">
+          <span class="radar-fact-num">01</span>
+          <div class="radar-fact-text">
+            <strong>Стоимость одного гостя</strong>
+            <p>В Ростове каждый гость стоит минимум 5 000 ₽ и «размывает» ваше внимание. В Египте при All-Inclusive дополнительный человек обходится примерно в 30–50$.</p>
+          </div>
+        </li>
+        <li class="radar-fact reveal">
+          <span class="radar-fact-num">02</span>
+          <div class="radar-fact-text">
+            <strong>Длительность праздника</strong>
+            <p>В Ростове праздник длится 6–8 часов. За рубежом за те же деньги вы получаете 3–5 дней совместного отдыха и незабываемых приключений.</p>
+          </div>
+        </li>
+        <li class="radar-fact reveal">
+          <span class="radar-fact-num">03</span>
+          <div class="radar-fact-text">
+            <strong>Атмосфера и безопасность</strong>
+            <p>Только 8 самых близких — гарантия отсутствия конфликтов и «случайных инцидентов», характерных для массовых застолий.</p>
+          </div>
+        </li>
+        <li class="radar-fact reveal">
+          <span class="radar-fact-num">04</span>
+          <div class="radar-fact-text">
+            <strong>Фото, которые помнят</strong>
+            <p>Фотосессия на пляже в Нячанге, в горах Грузии или на закате в Египте — результат, который невозможно получить в банкетном зале.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="reveal">
+        <canvas id="radarChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS — работает без YouTube! -->
+<div class="video-section" id="videos">
+  <div class="video-inner">
+    <div class="section-label" style="color:var(--gold-light)">✦ Вдохновение</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:#fff;line-height:1.1;margin-bottom:16px;">Посмотри <em style="font-style:italic;color:var(--gold);">как это выглядит</em></h2>
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.4);max-width:560px;line-height:1.7;margin-bottom:60px;">Реальные свадебные церемонии — нажми на любую вкладку</p>
+
+    <!-- VIDEO TABS -->
+    <div class="video-tabs">
+      <button class="video-tab active" onclick="showVideo('egypt')" id="vtab-egypt">🇪🇬 Египет</button>
+      <button class="video-tab" onclick="showVideo('armenia')" id="vtab-armenia">🇦🇲 Армения</button>
+      <button class="video-tab" onclick="showVideo('georgia')" id="vtab-georgia">🇬🇪 Грузия</button>
+      <button class="video-tab" onclick="showVideo('turkey')" id="vtab-turkey">🇹🇷 Турция</button>
+      <button class="video-tab" onclick="showVideo('vietnam')" id="vtab-vietnam">🇻🇳 Вьетнам</button>
+      <button class="video-tab" onclick="showVideo('srilanka')" id="vtab-srilanka">🇱🇰 Шри-Ланка</button>
+    </div>
+
+    <!-- VIDEO PLAYER -->
+    <div class="video-player-grid">
+      <div>
+        <div class="video-container" id="videoContainer">
+          <!-- Сюда вставляется <video> или placeholder -->
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="play-icon">▶</div>
+            <div>Видео загрузится из папки <strong>videos/</strong></div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:8px;">Положите файлы egypt.mp4, armenia.mp4 и т.д.</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:12px;align-items:center;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;font-style:italic;" id="videoTitle">🇪🇬 Свадьба в Египте — пляж Хургады</span>
+        </div>
+      </div>
+
+      <!-- SIDE INFO -->
+      <div class="video-info-panel">
+        <div style="font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">О локации</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin-bottom:12px;font-weight:300;" id="videoDestName">Египет</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.7;margin-bottom:24px;" id="videoDesc">Пляжные церемонии на Красном море — Хургада и Шарм-эль-Шейх. Тёплое море, золотой песок, закаты над водой. Свадебный пакет от 850$. Всесезонность — свадьбы проходят круглый год.</div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;">
+          <div style="font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px;">Бюджет от (пара)</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:300;" id="videoBudget">160 000 ₽</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THUMBNAILS -->
+    <div class="video-thumbs" id="videoThumbs">
+      <div class="video-thumb active" onclick="showVideo('egypt')">
+        <div class="video-thumb-bg bg-egypt"></div>
+        <div class="video-thumb-overlay">🇪🇬</div>
+      </div>
+      <div class="video-thumb" onclick="showVideo('armenia')">
+        <div class="video-thumb-bg bg-armenia"></div>
+        <div class="video-thumb-overlay">🇦🇲</div>
+      </div>
+      <div class="video-thumb" onclick="showVideo('georgia')">
+        <div class="video-thumb-bg bg-georgia"></div>
+        <div class="video-thumb-overlay">🇬🇪</div>
+      </div>
+      <div class="video-thumb" onclick="showVideo('turkey')">
+        <div class="video-thumb-bg bg-turkey"></div>
+        <div class="video-thumb-overlay">🇹🇷</div>
+      </div>
+      <div class="video-thumb" onclick="showVideo('vietnam')">
+        <div class="video-thumb-bg bg-vietnam"></div>
+        <div class="video-thumb-overlay">🇻🇳</div>
+      </div>
+      <div class="video-thumb" onclick="showVideo('srilanka')">
+        <div class="video-thumb-bg bg-srilanka"></div>
+        <div class="video-thumb-overlay">🇱🇰</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// === VIDEO DATA ===
+const videoData = {
+  egypt: {
+    file: 'videos/egypt.mp4',
+    title: '🇪🇬 Свадьба в Египте — пляж Хургады',
+    destName: 'Египет',
+    desc: 'Пляжные церемонии на Красном море — Хургада и Шарм-эль-Шейх. Тёплое море, золотой песок, закаты над водой. Свадебный пакет от 850$. Всесезонность — свадьбы проходят круглый год.',
+    budget: '160 000 ₽',
+  },
+  armenia: {
+    file: 'videos/armenia.mp4',
+    title: '🇦🇲 Свадьба в Армении — горы и Ереван',
+    destName: 'Армения',
+    desc: 'Величественные горные пейзажи, древние монастыри и виды на Арарат. Перелёт из Сочи от 4 140 ₽. Свадебные пакеты «под ключ» в горах от 160 000 ₽. Недалеко и доступно.',
+    budget: '180 000 ₽',
+  },
+  georgia: {
+    file: 'videos/georgia.mp4',
+    title: '🇬🇪 Свадьба в Грузии — Кахетия',
+    destName: 'Грузия',
+    desc: 'Виноградники Кахетии, средневековые крепости и горные виды. Красивая выездная регистрация с аркой и декорациями от 1 845$. Лучший вариант для уникальных фото.',
+    budget: '230 000 ₽',
+  },
+  turkey: {
+    file: 'videos/turkey.mp4',
+    title: '🇹🇷 Свадьба в Турции — Каппадокия',
+    destName: 'Турция',
+    desc: 'От романтичной Каппадокии с воздушными шарами до пляжей Антальи. Свадебный пакет для 8 человек от 550$. Прямые рейсы из Минвод. Невероятные фото гарантированы.',
+    budget: '190 000 ₽',
+  },
+  vietnam: {
+    file: 'videos/vietnam.mp4',
+    title: '🇻🇳 Свадьба во Вьетнаме — Нячанг',
+    destName: 'Вьетнам',
+    desc: 'Нячанг и Фукуок — тропический рай с бирюзовой водой. Самый экзотичный вариант! Церемония от 111$. Ужин в ресторане от 13$ на человека. Незабываемые фото на всю жизнь.',
+    budget: '320 000 ₽',
+  },
+  srilanka: {
+    file: 'videos/srilanka.mp4',
+    title: '🇱🇰 Свадьба на Шри-Ланке',
+    destName: 'Шри-Ланка',
+    desc: 'Тропический остров с пышной зеленью и лазурным океаном. Символический пакет «Цветок лотоса» от 799$. Перелёт из Минвод от 27 437 ₽. Экзотика и роскошь в одном.',
+    budget: '280 000 ₽',
+  },
+};
+
+function showVideo(dest) {
+  const d = videoData[dest];
+  const container = document.getElementById('videoContainer');
+
+  // Try local video file
+  container.innerHTML = `
+    <video controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
+      onerror="this.parentElement.innerHTML = document.getElementById('fallbackTpl').innerHTML.replace('{FILE}', '${d.file}')">
+      <source src="${d.file}" type="video/mp4">
+    </video>
+  `;
+
+  document.getElementById('videoTitle').textContent = d.title;
+  document.getElementById('videoDestName').textContent = d.destName;
+  document.getElementById('videoDesc').textContent = d.desc;
+  document.getElementById('videoBudget').textContent = d.budget;
+
+  // Update tabs
+  document.querySelectorAll('.video-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('vtab-' + dest).classList.add('active');
+
+  // Update thumbs
+  document.querySelectorAll('.video-thumb').forEach(t => t.classList.remove('active'));
+  const keys = Object.keys(videoData);
+  const idx = keys.indexOf(dest);
+  document.querySelectorAll('.video-thumb')[idx]?.classList.add('active');
+}
+</script>
+
+<!-- Fallback template for missing video files -->
+<template id="fallbackTpl">
+  <div class="video-placeholder">
+    <div class="play-icon">📁</div>
+    <div style="font-size:0.9rem;">Файл <strong>{FILE}</strong> не найден</div>
+    <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);max-width:300px;margin-top:8px;">
+      Скачайте видео и положите в папку <strong>videos/</strong> рядом с index.html
+    </div>
+  </div>
+</template>
+
+<!-- VOTE — с localStorage! -->
+<section class="vote-section" id="vote">
+  <div class="section-label">Семейное голосование</div>
+  <h2 class="section-title">Куда <em>летим?</em></h2>
+  <p style="color:var(--muted); font-size:0.85rem; max-width:480px; margin:0 auto 20px;">Нажми на своё направление — голоса сохраняются!</p>
+  <div class="vote-grid">
+    <button class="vote-btn" onclick="vote(this, 'egypt')">
+      <span class="vote-btn-flag">🇪🇬</span>
+      <span class="vote-btn-name">Египет</span>
+      <span class="vote-btn-count" data-dest="egypt">0</span>
+    </button>
+    <button class="vote-btn" onclick="vote(this, 'armenia')">
+      <span class="vote-btn-flag">🇦🇲</span>
+      <span class="vote-btn-name">Армения</span>
+      <span class="vote-btn-count" data-dest="armenia">0</span>
+    </button>
+    <button class="vote-btn" onclick="vote(this, 'turkey')">
+      <span class="vote-btn-flag">🇹🇷</span>
+      <span class="vote-btn-name">Турция</span>
+      <span class="vote-btn-count" data-dest="turkey">0</span>
+    </button>
+    <button class="vote-btn" onclick="vote(this, 'georgia')">
+      <span class="vote-btn-flag">🇬🇪</span>
+      <span class="vote-btn-name">Грузия</span>
+      <span class="vote-btn-count" data-dest="georgia">0</span>
+    </button>
+    <button class="vote-btn" onclick="vote(this, 'vietnam')">
+      <span class="vote-btn-flag">🇻🇳</span>
+      <span class="vote-btn-name">Вьетнам</span>
+      <span class="vote-btn-count" data-dest="vietnam">0</span>
+    </button>
+    <button class="vote-btn" onclick="vote(this, 'rostov')">
+      <span class="vote-btn-flag">🏛</span>
+      <span class="vote-btn-name">Ростов</span>
+      <span class="vote-btn-count" data-dest="rostov">0</span>
+    </button>
+  </div>
+  <p class="vote-note">* Голоса сохраняются в браузере (localStorage)</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Свадьба 2026</div>
+  <p class="footer-text">Данные актуальны на 2025–2026 год · Официальная регистрация: ЗАГС г. Ростова-на-Дону</p>
+</footer>
+
+<script>
+// === PARTICLES ===
+const container = document.getElementById('particles');
+for (let i = 0; i < 40; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `left:${Math.random()*100}%;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+  container.appendChild(p);
+}
+
+// === NAV SCROLL ===
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// === SCROLL REVEAL ===
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// === LAZY LOAD IMAGES ===
+// Try to load actual images on top of gradient fallbacks
+document.querySelectorAll('.gallery-bg[data-img]').forEach(el => {
+  const img = new Image();
+  img.onload = () => {
+    el.style.backgroundImage = `url(${el.dataset.img})`;
+    el.parentElement.setAttribute('data-loaded', 'true');
+  };
+  img.src = el.dataset.img;
+});
+
+// === CHARTS ===
+const labels = ['Ростов', 'Армения', 'Грузия', 'Турция', 'Египет', 'Вьетнам', 'Шри-Ланка'];
+const chartColors = {
+  rostov: 'rgba(180, 80, 60, 0.8)',
+  near: 'rgba(46, 84, 54, 0.8)',
+  asia: 'rgba(30, 58, 95, 0.8)',
+};
+const bgColors = [chartColors.rostov, chartColors.near, chartColors.near, chartColors.near, chartColors.near, chartColors.asia, chartColors.asia];
+
+const chartData = {
+  '2p': [250, 180, 230, 190, 160, 320, 280],
+  '4p': [300, 260, 320, 280, 240, 480, 420],
+  '8p': [400, 380, 450, 410, 360, 710, 640],
+  'saving': [0, 620, 570, 610, 640, 90, 160],
+};
+
+let currentChart = null;
+
+function showChart(type, btn) {
+  document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  const ctx = document.getElementById('mainChart').getContext('2d');
+  if (currentChart) currentChart.destroy();
+
+  const isSaving = type === 'saving';
+
+  currentChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: isSaving ? 'Экономия vs банкет (тыс. ₽)' : 'Бюджет (тыс. ₽)',
+        data: chartData[type],
+        backgroundColor: isSaving
+          ? chartData[type].map(v => v > 0 ? 'rgba(46,84,54,0.8)' : 'rgba(180,80,60,0.5)')
+          : bgColors,
+        borderRadius: 4,
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.raw.toLocaleString()} 000 ₽` } }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { callback: v => v + 'K', font: { family: 'Montserrat', size: 11 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { family: 'Montserrat', size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+showChart('2p', document.querySelector('.chart-tab'));
+
+// === RADAR CHART ===
+const radarCtx = document.getElementById('radarChart').getContext('2d');
+new Chart(radarCtx, {
+  type: 'radar',
+  data: {
+    labels: ['Атмосфера', 'Фото', 'Доступность', 'Экзотика', 'Длительность'],
+    datasets: [
+      { label: 'Ростов (банкет)', data: [5, 3, 9, 1, 4], borderColor: 'rgba(180,80,60,0.8)', backgroundColor: 'rgba(180,80,60,0.1)', borderWidth: 2, pointBackgroundColor: 'rgba(180,80,60,0.8)' },
+      { label: 'Египет', data: [8, 9, 8, 7, 9], borderColor: 'rgba(201,168,76,0.9)', backgroundColor: 'rgba(201,168,76,0.1)', borderWidth: 2, pointBackgroundColor: 'rgba(201,168,76,0.9)' },
+      { label: 'Грузия', data: [9, 9, 7, 6, 9], borderColor: 'rgba(46,84,54,0.9)', backgroundColor: 'rgba(46,84,54,0.1)', borderWidth: 2, pointBackgroundColor: 'rgba(46,84,54,0.9)' },
+      { label: 'Вьетнам', data: [9, 10, 5, 10, 9], borderColor: 'rgba(30,58,95,0.9)', backgroundColor: 'rgba(30,58,95,0.1)', borderWidth: 2, pointBackgroundColor: 'rgba(30,58,95,0.9)' },
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      r: {
+        min: 0, max: 10,
+        ticks: { stepSize: 2, font: { size: 10 } },
+        grid: { color: 'rgba(0,0,0,0.08)' },
+        pointLabels: { font: { family: 'Cormorant Garamond', size: 14 }, color: '#3d2e1e' }
+      }
+    },
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 }, padding: 16 } }
+    }
+  }
+});
+
+// === VOTE with localStorage ===
+let votes = {};
+let userVote = null;
+
+// Load saved votes
+try {
+  const saved = localStorage.getItem('wedding2026_votes');
+  if (saved) votes = JSON.parse(saved);
+  userVote = localStorage.getItem('wedding2026_userVote');
+
+  // Restore UI
+  Object.keys(votes).forEach(dest => {
+    const el = document.querySelector(`[data-dest="${dest}"]`);
+    if (el) el.textContent = votes[dest] || 0;
+  });
+  if (userVote) {
+    const btns = document.querySelectorAll('.vote-btn');
+    const dests = ['egypt','armenia','turkey','georgia','vietnam','rostov'];
+    const idx = dests.indexOf(userVote);
+    if (idx >= 0 && btns[idx]) btns[idx].classList.add('voted');
+  }
+} catch(e) {}
+
+function vote(btn, dest) {
+  if (userVote) {
+    document.querySelectorAll('.vote-btn').forEach(b => b.classList.remove('voted'));
+    votes[userVote] = (votes[userVote] || 1) - 1;
+    document.querySelector(`[data-dest="${userVote}"]`).textContent = votes[userVote] || 0;
+  }
+  votes[dest] = (votes[dest] || 0) + 1;
+  userVote = dest;
+  btn.classList.add('voted');
+  document.querySelector(`[data-dest="${dest}"]`).textContent = votes[dest];
+
+  // Save
+  try {
+    localStorage.setItem('wedding2026_votes', JSON.stringify(votes));
+    localStorage.setItem('wedding2026_userVote', dest);
+  } catch(e) {}
+}
+</script>
+</body>
+</html>

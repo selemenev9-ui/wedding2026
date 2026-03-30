@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Египет — Свадьба 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold-light:#e8d5a3;--gold-dark:#8a6e2f;--cream:#faf7f2;--dark:#1a1410;--text:#3d2e1e;--muted:#8a7a6a;--accent:#7a3d2e;--green:#2e5436}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+.page-hero{min-height:50vh;background:linear-gradient(160deg, rgba(180,120,50,0.9) 0%, rgba(120,70,20,0.95) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:100px 20px 60px;text-align:center}
+.page-hero-flag{font-size:5rem;margin-bottom:16px;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.3))}
+.page-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;color:#fff;line-height:1.1}
+.page-hero-title em{font-style:italic;color:var(--gold)}
+.page-hero-sub{font-size:0.8rem;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;margin-top:12px}
+.page-hero-tag{display:inline-block;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:2px;margin-top:20px;font-weight:500}
+.tag-cheapest{background:rgba(46,84,54,0.9);color:#90EE90}
+.tag-stylish{background:rgba(201,168,76,0.9);color:#1a1410}
+.tag-exotic{background:rgba(0,105,148,0.9);color:#fff}
+.tag-default{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)}
+
+.back-link{position:fixed;top:24px;left:24px;z-index:100;display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;background:rgba(26,15,10,0.7);backdrop-filter:blur(12px);border-radius:4px;border:1px solid rgba(255,255,255,0.1);transition:all 0.3s}
+.back-link:hover{background:rgba(26,15,10,0.9);color:var(--gold)}
+
+.content{max-width:900px;margin:0 auto;padding:80px 20px}
+
+.section-label{font-size:0.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;color:var(--dark);line-height:1.2;margin-bottom:32px}
+.section-title em{font-style:italic;color:var(--accent)}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.price-card{background:#fff;border:1px solid rgba(201,168,76,0.15);border-radius:6px;padding:28px 16px;text-align:center;transition:transform 0.3s,box-shadow 0.3s}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08)}
+.price-card-val{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-dark);font-weight:300}
+.price-card-label{font-size:0.7rem;color:var(--muted);letter-spacing:1px;margin-top:4px}
+.price-card-saving{font-size:0.7rem;color:var(--green);margin-top:8px;font-weight:500}
+
+.breakdown{background:#fff;border-radius:6px;padding:32px;border:1px solid rgba(201,168,76,0.1);margin-bottom:48px}
+.breakdown-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--dark);margin-bottom:20px;font-weight:400;font-style:italic}
+.breakdown-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:0.85rem}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-row strong{color:var(--gold-dark);font-weight:600}
+
+.highlights{list-style:none;margin-bottom:48px}
+.highlight-item{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(0,0,0,0.06)}
+.highlight-item:last-child{border-bottom:none}
+.highlight-icon{font-size:1.5rem;flex-shrink:0}
+.highlight-text strong{display:block;font-size:0.9rem;color:var(--dark);margin-bottom:4px}
+.highlight-text p{font-size:0.8rem;color:var(--muted);line-height:1.6}
+
+.desc-block{font-size:0.9rem;color:var(--text);line-height:1.8;margin-bottom:48px;max-width:700px}
+
+.tips{background:linear-gradient(135deg,#1a0f0a,#1a2d1a);border-radius:6px;padding:40px;margin-bottom:48px;color:#fff}
+.tips-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);margin-bottom:20px;font-weight:300;font-style:italic}
+.tips-list{list-style:none}
+.tips-list li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:0.82rem;color:rgba(255,255,255,0.7);display:flex;gap:10px;line-height:1.5}
+.tips-list li:last-child{border-bottom:none}
+
+.cta{text-align:center;padding:60px 20px}
+.cta-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;text-decoration:none;padding:16px 40px;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:all 0.3s;border:none;cursor:pointer}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.4)}
+
+footer{background:var(--dark);padding:40px;text-align:center}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-style:italic;font-weight:300;margin-bottom:8px}
+.footer-text{font-size:0.65rem;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase}
+
+@media(max-width:768px){.price-grid{grid-template-columns:1fr}.content{padding:40px 16px}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-link">← Все направления</a>
+
+<div class="page-hero">
+  <div class="page-hero-flag">🇪🇬</div>
+  <h1 class="page-hero-title">Свадьба в<br><em>Египте</em></h1>
+  <div class="page-hero-sub">Хургада · Шарм-эль-Шейх</div>
+  <span class="page-hero-tag tag-cheapest">Самый бюджетный</span>
+</div>
+
+<div class="content">
+
+  <div class="section-label">Бюджет</div>
+  <h2 class="section-title">Стоимость свадьбы <em>за рубежом</em></h2>
+
+  <div class="price-grid reveal">
+    <div class="price-card">
+      <div class="price-card-val">160К</div>
+      <div class="price-card-label">2 человека</div>
+      <div class="price-card-saving">экономия 640К vs банкет</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-val">240К</div>
+      <div class="price-card-label">4 человека</div>
+      <div class="price-card-saving">экономия 560К vs банкет</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-val">360К</div>
+      <div class="price-card-label">8 человек</div>
+      <div class="price-card-saving">экономия 440К vs банкет</div>
+    </div>
+  </div>
+
+  <div class="breakdown reveal">
+    <div class="breakdown-title">Из чего складывается цена (на двоих)</div>
+    <div class="breakdown-row"><span>✈️ Перелёт туда-обратно</span><strong>9 000–16 200 ₽</strong></div>
+    <div class="breakdown-row"><span>🏨 Проживание (3 ночи)</span><strong>≈ 40 000 ₽</strong></div>
+    <div class="breakdown-row"><span>💍 Свадебный пакет</span><strong>≈ 80 000 ₽</strong></div>
+    <div class="breakdown-row"><span>🍽 Праздничный ужин</span><strong>≈ 20 000 ₽</strong></div>
+  </div>
+
+  <div class="section-label">О направлении</div>
+  <h2 class="section-title">Почему <em>Египте</em></h2>
+  <div class="desc-block reveal">Египет — это идеальное сочетание доступности и экзотики. Пляжные церемонии на берегу Красного моря, закаты над золотым песком, тёплая вода круглый год. Хургада и Шарм-эль-Шейх предлагают свадебные пакеты от 850$ с декором, фотографом и координатором. Можно организовать церемонию прямо на пляже отеля 5★ All-Inclusive — гости получают полноценный отпуск в комплекте.</div>
+
+  <ul class="highlights reveal">
+    <li class="highlight-item"><span class="highlight-icon">🌊</span><div class="highlight-text"><strong>Церемония на пляже</strong><p>Закат над Красным морем, белый песок под ногами, шум волн. Координатор свадебного пакета организует всё под ключ.</p></div></li>
+    <li class="highlight-item"><span class="highlight-icon">🏖</span><div class="highlight-text"><strong>All-Inclusive для всех</strong><p>Гостям не нужно ни о чём беспокоиться — еда, напитки, развлечения включены в стоимость отеля.</p></div></li>
+    <li class="highlight-item"><span class="highlight-icon">☀️</span><div class="highlight-text"><strong>Всесезонность</strong><p>В Египте тепло круглый год. Свадьбу можно планировать на любой месяц без риска плохой погоды.</p></div></li>
+    <li class="highlight-item"><span class="highlight-icon">💰</span><div class="highlight-text"><strong>Максимальная экономия</strong><p>До 640 000 ₽ экономии по сравнению с банкетом в Ростове. Это деньги на медовый месяц или ипотеку.</p></div></li>
+  </ul>
+
+  <div class="tips reveal">
+    <div class="tips-title">Полезные советы</div>
+    <ul class="tips-list">
+      <li>💡 Лучшее время — октябрь–апрель, не слишком жарко</li>
+      <li>💡 Прямые рейсы из Сочи и Минвод — от 9 000 ₽</li>
+      <li>💡 Берите отель с «свадебным координатором» — избавит от 90% стресса</li>
+      <li>💡 Обязательно попросите церемонию на закате — фото будут невероятные</li>
+      <li>💡 Выбирайте Шарм для рифов и дайвинга, Хургаду для пляжей</li>
+    </ul>
+  </div>
+
+  <div class="cta reveal">
+    <a href="index.html#vote" class="cta-btn">Проголосовать за Египте</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">Свадьба 2026</div>
+  <p class="footer-text"><a href="index.html" style="color:var(--gold);text-decoration:none;">← Вернуться к сравнению</a></p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i*100);
+  });
+}, {threshold:0.1});
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
